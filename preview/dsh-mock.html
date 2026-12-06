@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>生涯滑杆 · 模拟 DSH</title>
+<!-- 开发用：用假的 DSH 环境加载真正的 client.js，检查卡片、滑杆提交和首页背景。不随插件发布。 -->
+<style>
+  body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px "Microsoft YaHei", system-ui, sans-serif; background: #fafaf8; color: #222; }
+  #conv { position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; }
+  #scroll { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #555; }
+  #composer { margin: 12px auto 18px; width: 720px; border: 1px solid #ddd; border-radius: 14px; background: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+  #log { position: fixed; top: 8px; left: 8px; font: 12px monospace; background: rgba(255,255,255,.85); padding: 6px; max-width: 420px; }
+</style>
+<script src="vendor/react.development.js"></script>
+<script src="vendor/react-dom.development.js"></script>
+</head>
+<body>
+<div id="conv"></div>
+<pre id="log"></pre>
+<script>
+  window.__ModuleLoader__ = { load(m) { window.__mod = m } }
+</script>
+<script src="../client.js"></script>
+<script>
+  const log = (...a) => { document.getElementById('log').textContent = a.join(' ') + '\n' + document.getElementById('log').textContent.slice(0, 600) }
+  // 假的会话目录
+  let state = {
+    current: { provider: 'deepseek-account', model: 'deepseek-flash', reasoningEffort: 'high' },
+    routable: true, failures: [], status: 'ready', pending: null, error: null,
+    groups: [{ id: 'deepseek-account', name: 'DeepSeek', models: [{ id: 'deepseek-flash', name: 'DeepSeek-V4.1-Flash',
+      reasoning: { efforts: [{ id: 'off', name: '关闭' }, { id: 'low', name: '低' }, { id: 'high', name: '高' }, { id: 'max', name: '最大' }], defaultEffort: 'high' } }] }],
+  }
+  const subs = new Set()
+  const directory = {
+    store: { subscribe: f => (subs.add(f), () => subs.delete(f)), getSnapshot: () => state },
+    load: async () => state,
+    select: async (sel) => { log('select', JSON.stringify(sel)); state = { ...state, current: sel }; subs.forEach(f => f()); return { ok: true } },
+  }
+  window.mockSetEffort = (e) => directory.select({ ...state.current, reasoningEffort: e })
+  // 假的 cordis 上下文
+  const regs = {}
+  const scope = {
+    modelDirectories: { directoryFor: () => directory },
+    sessions: { subagentAddress: () => undefined },
+    slots: { inject: (name, fn) => fn(), register: (opt, comp) => { regs[opt.name] = { opt, comp } } },
+    effect: fn => fn(),
+    inject: (deps, fn) => fn(scope),
+  }
+  const mod = window.__mod.factory(n => (n === 'react' ? React : ReactDOM))
+  mod.apply(scope)
+  const h = React.createElement
+  const seat = regs['conversation.input.model']
+  const hero = regs['conversation.hero.frame']
+  log('registered:', Object.keys(regs).join(', '), 'priority', seat.opt.priority)
+  function App() {
+    const [isHero, setHero] = React.useState(true)
+    const injected = React.useMemo(() => seat.opt.inject('s1'), [])
+    return h(hero.comp, { hero: isHero },
+      h('div', { id: 'scroll' }, h('button', { onClick: () => setHero(v => !v) }, isHero ? '模拟：开始对话（hero=false）' : '模拟：回到首页（hero=true）')),
+      h('div', { id: 'composer' }, h('span', { style: { color: '#999' } }, '给 DeepSeek 发送消息'), h(seat.comp, { ...injected, locked: false })))
+  }
+  ReactDOM.createRoot(document.getElementById('conv')).render(h(App))
+</script>
+</body>
+</html>

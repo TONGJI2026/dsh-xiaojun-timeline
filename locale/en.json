@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Civil informatics road (prototype)",
+    "description": "Replaces the composer model button with \"the road of civil informatics\": the four reasoning-effort tiers follow the four stages of Prof. Li Xiaojun's work (drawings to digital, digitalization, platforms and twins, intelligence and connection). Click a stage or walk the little professor along the road to switch effort; the home-page background slowly rotates within your current tier. Use /model to change models.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,45 @@
+MIT License
+
+Copyright (c) 2026 LiXiaojun&Group#26德智体美劳
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+
+Image assets exception / 图像素材例外
+
+The MIT License above covers the source code only. It does NOT cover the
+character illustrations and the likeness of Prof. Li Xiaojun they depict,
+namely:
+
+  - src/assets/figures/ (all files)
+  - src/assets/figures-data.js
+  - the image data embedded in client.js and preview/scene.js
+
+All rights to these image assets are reserved. They may be used only as part
+of this plugin, unmodified. They may not be extracted, modified, redistributed
+on their own, or used in any other project.
+
+以上 MIT 许可证仅适用于源代码，不适用于人物立绘及其所描绘的李晓军教授形象，包括：
+src/assets/figures/ 下的全部文件、src/assets/figures-data.js，以及打包进
+client.js、preview/scene.js 的图像数据。上述图像素材保留所有权利，只可随本插件
+原样使用，不得单独提取、修改、再分发或用于其他项目。
+
+preview/vendor/ contains React, distributed under its own MIT License
+(Copyright (c) Facebook, Inc. and its affiliates).

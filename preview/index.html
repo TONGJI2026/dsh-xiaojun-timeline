@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>生涯滑杆 · 场景预览</title>
+<style>
+  body { margin: 0; padding: 20px; font: 14px "Microsoft YaHei", system-ui, sans-serif; background: #f4f3ef; color: #222; }
+  body.dark { background: #1d1d1f; color: #eee; }
+  .row { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  figure { margin: 0; }
+  figcaption { font-size: 12px; opacity: .7; margin-top: 4px; }
+  canvas { display: block; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  .controls { margin: 16px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  input[type=range] { width: 640px; }
+  button { padding: 4px 10px; }
+</style>
+</head>
+<body>
+<h3>生涯滑杆 · 场景预览（共用场景模块，模拟插件与视频两种驱动方式；双击就能打开，改了 src/scene/ 先运行 node plugin/build.mjs）</h3>
+<div class="controls">
+  <button id="play">▶ 按时间播放（模拟视频）</button>
+  <input id="slider" type="range" min="0" max="1000" value="140">
+  <span id="readout"></span>
+</div>
+<div class="controls" id="anchors"></div>
+<div class="controls">
+  <label><input id="dark" type="checkbox"> 深色主题</label>
+  <label><input id="reduced" type="checkbox"> 减少动态效果</label>
+</div>
+<div class="row">
+  <figure><canvas id="card" style="width:320px;height:240px"></canvas><figcaption>卡片（320×240）</figcaption></figure>
+  <figure><canvas id="wide" style="width:860px;height:360px"></canvas><figcaption>首页背景 / 视频画面（宽画布：4:3 画面居中，两边铺纸）</figcaption></figure>
+</div>
+<script src="scene.js"></script>
+<script>
+const { drawScene, decodeFigures, snap, ANCHORS, TIERS, TIER_LABELS, THROUGH_AT, yearAt, tierAt } = window.XJTScene
+
+const $ = id => document.getElementById(id)
+const canvases = ['card', 'wide'].map(id => {
+  const el = $(id); const dpr = window.devicePixelRatio || 1
+  const w = el.clientWidth; const h = el.clientHeight
+  el.width = w * dpr; el.height = h * dpr
+  const c = el.getContext('2d'); c.scale(dpr, dpr)
+  return { c, w, h }
+})
+
+let figures = null
+decodeFigures().then(imgs => { figures = imgs })
+
+let p = 0.14, playing = false, playStart = 0, burstStart = -1, prev = p
+const DURATION = 16 // 秒：模拟一条 16 秒的视频
+
+for (const tier of TIERS) {
+  const b = document.createElement('button')
+  b.textContent = `${TIER_LABELS[tier]}（${tier}）`
+  b.onclick = () => { playing = false; setP(ANCHORS[tier]) }
+  $('anchors').append(b)
+}
+function setP(v) {
+  if (prev < THROUGH_AT && v >= THROUGH_AT) burstStart = performance.now()
+  else if (v < 0.99) burstStart = -1
+  prev = p = v
+  $('slider').value = Math.round(v * 1000)
+}
+$('slider').addEventListener('input', e => { playing = false; setP(e.target.value / 1000) })
+$('slider').addEventListener('change', e => setP(snap(e.target.value / 1000)))
+$('play').onclick = () => { playing = true; playStart = performance.now(); prev = 0 }
+$('dark').onchange = e => document.body.classList.toggle('dark', e.target.checked)
+
+function frame(now) {
+  if (playing) {
+    const k = (now - playStart) / 1000 / DURATION
+    if (k >= 1) { playing = false; setP(1) } else setP(k)
+  }
+  const reduced = $('reduced').checked
+  const t = reduced ? 0 : now / 1000
+  const through = p < THROUGH_AT ? 0 : burstStart < 0 || reduced ? 1 : Math.min(1, (now - burstStart) / 1500)
+  for (const { c, w, h } of canvases) {
+    c.clearRect(0, 0, w, h)
+    drawScene(c, w, h, { p, t, dark: $('dark').checked, through, figures })
+  }
+  $('readout').textContent = `进度 ${(p * 100).toFixed(1)}% · ${(Math.floor(yearAt(p) * 10) / 10).toFixed(1)} 年 · 档位 ${tierAt(p)}`
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script>
+</body>
+</html>
