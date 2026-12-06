@@ -6,7 +6,7 @@
 
 ## 🎬 宣传片
 
-<!-- 在这里放视频播放器：在 GitHub 网页上编辑本文件，把 promo/promo-720p.mp4 拖进编辑框，删掉这行注释，留下生成的那行链接 -->
+https://github.com/user-attachments/assets/1e4db557-004d-43a0-b478-f7908e1181cb
 
 [![土木信息化之路 · 宣传片（点击观看）](promo/poster.jpg)](promo/promo-1080p.mp4)
 
