@@ -8,9 +8,7 @@
 
 https://github.com/user-attachments/assets/1e4db557-004d-43a0-b478-f7908e1181cb
 
-[![土木信息化之路 · 宣传片（点击观看）](promo/poster.jpg)](promo/promo-1080p.mp4)
-
-*88 秒 · 画测连想，土木信息化。点封面看 1080p 高清版（[promo/promo-1080p.mp4](promo/promo-1080p.mp4)）。*
+*88 秒 · 画测连想，土木信息化。想看高清？→ [1080p 高清版](promo/promo-1080p.mp4)*
 
 ---
 
@@ -38,7 +36,7 @@ https://github.com/user-attachments/assets/1e4db557-004d-43a0-b478-f7908e1181cb
 
 1. 下载本仓库：点 **Code → Download ZIP** 后解压，或者：
    ```bash
-   git clone <本仓库地址>
+   git clone https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information.git
    ```
 2. 打开 DeepSeek Harness 桌面版，进入 **插件 → 添加插件**，选择刚才下载的文件夹（里面有 `package.json` 的那一层）。
 3. 回到对话框，输入框右下角的按钮变成了年份，就装好了。
