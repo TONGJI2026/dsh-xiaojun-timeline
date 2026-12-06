@@ -1,16 +1,16 @@
 {
   "name": "dsh-xiaojun-timeline",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "土木信息化之路 · 李晓军教授思考强度插件：一条 1991 → 2026 的生涯滑杆，拖到哪一年，DeepSeek Harness 就想多深",
   "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "thinking-effort", "土木信息化"],
   "author": "LiXiaojun&Group#26德智体美劳",
   "license": "SEE LICENSE IN LICENSE",
-  "homepage": "https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information#readme",
+  "homepage": "https://github.com/TONGJI2026/dsh-xiaojun-timeline#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information.git"
+    "url": "git+https://github.com/TONGJI2026/dsh-xiaojun-timeline.git"
   },
-  "bugs": "https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information/issues",
+  "bugs": "https://github.com/TONGJI2026/dsh-xiaojun-timeline/issues",
   "engines": { "dsh": ">=0.2.2-rc.5" },
   "type": "module",
   "exports": {

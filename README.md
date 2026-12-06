@@ -8,7 +8,7 @@
 
 https://github.com/user-attachments/assets/340170cf-6e64-403b-bfac-98c24a038667
 
-*88 秒 · 画测连想，土木信息化。想看高清？→ [1080p 高清版](https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information/blob/main/promo/promo-1080p.mp4)*
+*88 秒 · 画测连想，土木信息化。想看高清？→ [1080p 高清版](https://github.com/TONGJI2026/dsh-xiaojun-timeline/blob/main/promo/promo-1080p.mp4)*
 
 ---
 
@@ -50,13 +50,13 @@ https://github.com/user-attachments/assets/340170cf-6e64-403b-bfac-98c24a038667
 在 **插件 → 添加插件** 里填仓库地址（需要本机能直接访问 GitHub）：
 
 ```
-https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information
+https://github.com/TONGJI2026/dsh-xiaojun-timeline
 ```
 
 **方法三：离线安装**
 
-1. 打开 [GitHub 仓库页](https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information)，点 **Code → Download ZIP**，下载后解压。
-2. 在 **插件 → 添加插件** 里填解压后文件夹的完整路径（里面有 `package.json` 的那一层），例如 `D:\The-Road-of-Civil-Engineering-Information-main`。
+1. 打开 [GitHub 仓库页](https://github.com/TONGJI2026/dsh-xiaojun-timeline)，点 **Code → Download ZIP**，下载后解压。
+2. 在 **插件 → 添加插件** 里填解压后文件夹的完整路径（里面有 `package.json` 的那一层），例如 `D:\dsh-xiaojun-timeline-main`。
 
 > 💡 不用装 Node：`client.js` 已经构建好，直接就能用。
 > **更新**：用包名装的，在 **插件 → 已安装** 里打开本插件，「版本」一栏有新版本时点 **更新**；用另外两种方法装的，先卸载再重新装一次。
@@ -86,6 +86,6 @@ preview/       本地预览页，双击就能打开
 ## 📜 声明与许可
 
 - 这是学生自制作品，**非同济大学官方作品**。
-- **代码**以 [MIT 许可证](https://github.com/TONGJI2026/The-Road-of-Civil-Engineering-Information/blob/main/LICENSE)开源。
+- **代码**以 [MIT 许可证](https://github.com/TONGJI2026/dsh-xiaojun-timeline/blob/main/LICENSE)开源。
 - **图像素材不授权他人复用**：人物立绘（`src/assets/figures/`、`src/assets/figures-data.js`，以及打包进 `client.js`、`preview/scene.js` 的图像数据）和其中的人物形象，保留所有权利，不得单独提取、修改或用于其他项目。
 - `preview/vendor/` 里的 React 遵循其自身的 MIT 许可证，只给本地预览页使用。
