@@ -1,0 +1,2 @@
+# 宣传片只放在仓库里给 README 看；GitHub 打包下载（在线安装、Download ZIP）时跳过，少下约 53 MB
+promo/ export-ignore

@@ -1,3 +1,3 @@
 - insert:
     - id: xiaojun-timeline
-      name: '@local/dsh-xiaojun-timeline'
+      name: 'dsh-xiaojun-timeline'

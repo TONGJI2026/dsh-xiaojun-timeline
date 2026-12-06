@@ -2,7 +2,7 @@
 // 生成插件根目录的 client.js。场景模块里不出现任何 DSH 接口，DSH 相关的都在这里。
 // 面板的设计见 design/面板原型.html（土木信息化之路：阶段牌 + 小李老师 + 信息层）。
 window.__ModuleLoader__.load({
-  id: '@local/dsh-xiaojun-timeline',
+  id: 'dsh-xiaojun-timeline',
   factory(require) {
     const React = require('react')
     const { createPortal } = require('react-dom')
@@ -11,7 +11,7 @@ window.__ModuleLoader__.load({
 
     /*@@SCENE@@*/
 
-    const ID = '@local/dsh-xiaojun-timeline'
+    const ID = 'dsh-xiaojun-timeline'
     const KEY = 'dsh-xiaojun-timeline:v1'
     const RANK = { off: 0, low: 1, high: 2, max: 3 }
     /** 四个档位 = 土木信息化的四个阶段（2026-12-05 定）。段 4 援藏是主线上的插曲 */
