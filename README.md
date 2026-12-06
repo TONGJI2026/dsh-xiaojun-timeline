@@ -6,7 +6,7 @@
 
 ## 🎬 宣传片
 
-https://github.com/user-attachments/assets/1e4db557-004d-43a0-b478-f7908e1181cb
+https://github.com/user-attachments/assets/340170cf-6e64-403b-bfac-98c24a038667
 
 *88 秒 · 画测连想，土木信息化。想看高清？→ [1080p 高清版](promo/promo-1080p.mp4)*
 
@@ -49,7 +49,6 @@ https://github.com/user-attachments/assets/1e4db557-004d-43a0-b478-f7908e1181cb
 
 - 插件接管了官方的模型按钮，**换模型请用 `/model`**。
 - 和 thinking-slider、model-selector 这类插件抢同一个位置，不要同时启用。
-- 界面只有中文。
 - 首页背景会和官方的鲸鱼动画叠在一起。
 - 滑杆位置保存在本机，不跟着会话走。
 
@@ -68,8 +67,7 @@ preview/       本地预览页，双击就能打开
 
 ## 📜 声明与许可
 
-- 李晓军教授的 Q 版形象**已获本人同意**使用；画面全部重新绘制，不含照片、校徽和会议标志。
-- 这是课题组的玩梗致敬作品，**非同济大学官方作品**。
+- 这是学生自制作品，**非同济大学官方作品**。
 - **代码**以 [MIT 许可证](LICENSE)开源。
 - **图像素材不授权他人复用**：人物立绘（`src/assets/figures/`、`src/assets/figures-data.js`，以及打包进 `client.js`、`preview/scene.js` 的图像数据）和其中的人物形象，保留所有权利，不得单独提取、修改或用于其他项目。
 - `preview/vendor/` 里的 React 遵循其自身的 MIT 许可证，只给本地预览页使用。
