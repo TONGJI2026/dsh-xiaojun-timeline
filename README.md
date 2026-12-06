@@ -6,7 +6,7 @@
 
 ## 🎬 宣传片
 
-https://github.com/user-attachments/assets/340170cf-6e64-403b-bfac-98c24a038667
+https://github.com/user-attachments/assets/cc1b56dd-dd86-4223-9021-8bf38491010f
 
 *88 秒 · 画测连想，土木信息化。想看高清？→ [1080p 高清版](https://github.com/TONGJI2026/dsh-xiaojun-timeline/blob/main/promo/promo-1080p.mp4)*
 
